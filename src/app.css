@@ -1,0 +1,41 @@
+/* Single black theme: always use the dark Webflow color variables. */
+:root {
+  --color--background: var(--dark--background);
+  --color--foreground: var(--dark--foreground);
+  --color--blur: var(--dark--blur);
+  --color--neutral: var(--dark--neutral);
+  --color--hover: var(--dark--hover);
+}
+
+/* Rules the original keeps in an embedded <style> block. */
+body {
+  font-size: 1vw;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: lining-nums proportional-nums;
+}
+@media screen and (min-width: 2440px) {
+  body { font-size: 20px; }
+}
+@media screen and (max-width: 991px) {
+  body { font-size: 12px; }
+}
+@media screen and (max-width: 1500px) {
+  .ui-32, .p-32, .ui-24, .p-24 { font-size: 20px; }
+  .ui-20, .p-20, .ui-18, .p-18, .ui-16, .p-16, .ui-14, .p-14 { font-size: 16px; }
+  .ui-12, .p-12 { font-size: 12px; }
+  .counter { font-size: 8px; }
+}
+.container { max-width: 2560px; }
+.u-line-clamp-1 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+/* Replica-specific */
+.post-card .thumbnail-link { display: block; }
+.post-card .img-mask { aspect-ratio: 4 / 5; }
+.post-card .img-mask .img { height: 100%; display: block; }
+.nav-btn, .menu-btn { user-select: none; }

@@ -1,0 +1,1 @@
+export default "<svg width=\"0.5em\" height=\"0.5em\" viewBox=\"0 0 9 9\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M1 8L8.5 0.5M8.5 0.5H1M8.5 0.5V8\" stroke=\"var(--color--foreground)\"/>\n</svg>";
