@@ -1,0 +1,72 @@
+/* The whole Hero IS the cork board. The texture is a seamless 736x491 tile shown
+   at its native size (repeat, never stretched) so it stays sharp at any width. */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: clamp(20px, 3vw, 48px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #c98f4f url('/cork.webp') top left / 736px auto repeat;
+  overflow: hidden;
+}
+
+/* Invisible stage the magnets live on (class kept as .fridge). Positions are in %
+   of this box, so the layout scales with it. */
+.fridge {
+  position: relative;
+  width: min(1400px, 100%, calc(80vh * 2));
+  aspect-ratio: 2 / 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ---- Magnets ---------------------------------------------------------- */
+.magnet {
+  --dx: 0px;
+  --dy: 0px;
+  --r: 0deg;
+  --s: 1;
+  position: absolute;
+  z-index: 1;
+  cursor: grab;
+  touch-action: none; /* only magnets capture touch; the rest of the page still scrolls */
+  /* Separate transform properties (applied in this order: translate, rotate, scale).
+     Only scale + shadow are animated, so the drop never "flies back": translate is
+     swapped for left/top in the same frame with nothing easing in between. */
+  translate: var(--dx) var(--dy);
+  rotate: var(--r);
+  scale: var(--s);
+  transition: scale 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35));
+  backface-visibility: hidden;
+}
+.magnet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.magnet.is-dragging {
+  --s: 1.08;
+  cursor: grabbing;
+  will-change: translate;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.3));
+}
+
+.magnet--letter {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 800 clamp(14px, 3.4vw, 46px) / 1 'Trebuchet MS', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  background: transparent;
+}
+.magnet--letter span {
+  text-shadow: 0 0 0 currentColor, 1px 1px 0 rgba(0, 0, 0, 0.18), -1px -1px 0 rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 12px 8px; }
+  .fridge { border-radius: 12px; }
+}
